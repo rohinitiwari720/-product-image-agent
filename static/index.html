@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Image Finder & Validator (Min 1000x1000 px)</title>
+  <meta name="description" content="Search and automatically validate exactly 3 high-resolution, watermark-free, non-duplicate product images compliant with workshop requirements.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-content">
+        <div class="brand-row">
+          <div class="brand-badge">
+            <svg class="icon-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+            </svg>
+            <span>Automated Image Validator</span>
+          </div>
+          <div class="status-indicator">
+            <span class="status-dot"></span>
+            <span>Engine Active</span>
+          </div>
+        </div>
+        <h1 class="main-title">Product Image Finder</h1>
+        <p class="subtitle">
+          Intelligently searches the web and selects <strong>exactly 3 verified product images</strong> enforcing strict resolution ($\ge 1000\times 1000$), perceptual deduplication, watermark rejection, and privacy compliance.
+        </p>
+
+        <!-- Compliance Badges -->
+        <div class="compliance-bar">
+          <div class="compliance-item">
+            <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <span>&ge; 1000 &times; 1000 px</span>
+          </div>
+          <div class="compliance-item">
+            <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <span>No Duplicates (dHash)</span>
+          </div>
+          <div class="compliance-item">
+            <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <span>No Watermarks</span>
+          </div>
+          <div class="compliance-item">
+            <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <span>No Faces / PII</span>
+          </div>
+          <div class="compliance-item">
+            <svg class="check-icon" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+            <span>Verified Match</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="main-content">
+      <!-- Search Form Card -->
+      <section class="search-section" aria-labelledby="search-heading">
+        <h2 id="search-heading" class="sr-only">Product Search Parameters</h2>
+        <form id="productSearchForm" class="search-form" novalidate>
+          <div class="presets-container">
+            <span class="presets-label">Quick Test Presets:</span>
+            <div id="presetsList" class="presets-pill-list">
+              <button type="button" class="preset-btn active" data-preset="0">Sony WH-1000XM5</button>
+              <button type="button" class="preset-btn" data-preset="1">Logitech MX Master 3S</button>
+              <button type="button" class="preset-btn" data-preset="2">Canon EOS R50</button>
+              <button type="button" class="preset-btn" data-preset="3">Bose QC Ultra</button>
+              <button type="button" class="preset-btn" data-preset="4">iPhone 15 Pro</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group field-product">
+              <label for="productName" class="form-label">
+                Product Name <span class="required-star">*</span>
+              </label>
+              <input 
+                type="text" 
+                id="productName" 
+                name="productName" 
+                class="form-input" 
+                placeholder="e.g. Sony WH-1000XM5 Wireless Headphones" 
+                required 
+                autocomplete="off"
+              />
+              <span class="field-hint">The primary commercial name of the item</span>
+            </div>
+
+            <div class="form-group field-model">
+              <label for="modelNumber" class="form-label">
+                Model Number <span class="optional-tag">Recommended</span>
+              </label>
+              <input 
+                type="text" 
+                id="modelNumber" 
+                name="modelNumber" 
+                class="form-input" 
+                placeholder="e.g. WH-1000XM5 or A3106" 
+                autocomplete="off"
+              />
+              <span class="field-hint">Exact SKU or hardware code</span>
+            </div>
+
+            <div class="form-group field-specs full-width">
+              <label for="specifications" class="form-label">
+                Key Specifications <span class="optional-tag">Optional</span>
+              </label>
+              <input 
+                type="text" 
+                id="specifications" 
+                name="specifications" 
+                class="form-input" 
+                placeholder="e.g. Silver/Black color, Active Noise Cancelling, Bluetooth 5.2, USB-C" 
+                autocomplete="off"
+              />
+              <span class="field-hint">Colors, materials, form factor, or key feature identifiers</span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submitBtn" class="btn-primary">
+              <span class="btn-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <span class="btn-text">Find & Validate 3 Images</span>
+            </button>
+            <button type="button" id="resetBtn" class="btn-secondary">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Processing State / Progress Monitor -->
+      <section id="progressSection" class="progress-section hidden" aria-live="polite">
+        <div class="progress-card">
+          <div class="progress-header">
+            <div class="spinner-ring"></div>
+            <div class="progress-info">
+              <h3 id="progressStageTitle">Initiating Web Search...</h3>
+              <p id="progressStageDesc">Connecting to image repositories and fetching high-resolution candidates</p>
+            </div>
+          </div>
+          <div class="progress-steps-track">
+            <div class="step-node active" id="step1">
+              <div class="node-circle">1</div>
+              <span class="node-label">Querying</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-node" id="step2">
+              <div class="node-circle">2</div>
+              <span class="node-label">Downloading</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-node" id="step3">
+              <div class="node-circle">3</div>
+              <span class="node-label">Dimension Check</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-node" id="step4">
+              <div class="node-circle">4</div>
+              <span class="node-label">Watermark / PII</span>
+            </div>
+            <div class="step-connector"></div>
+            <div class="step-node" id="step5">
+              <div class="node-circle">5</div>
+              <span class="node-label">Deduplication</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Notification / Error Banner -->
+      <section id="alertBanner" class="alert-banner hidden" role="alert">
+        <div class="alert-icon" id="alertIcon"></div>
+        <div class="alert-content">
+          <h4 id="alertTitle" class="alert-title">Notification</h4>
+          <p id="alertMessage" class="alert-message"></p>
+        </div>
+        <button type="button" id="alertCloseBtn" class="alert-close" aria-label="Close message">&times;</button>
+      </section>
+
+      <!-- 3-Image Results Section -->
+      <section id="resultsSection" class="results-section hidden">
+        <div class="results-header">
+          <div class="results-title-group">
+            <h2 class="section-title">Selected Product Images</h2>
+            <span class="results-count-badge" id="resultsCountBadge">3 / 3 Validated</span>
+          </div>
+          <div class="results-actions">
+            <button type="button" id="toggleLogBtn" class="btn-outline">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+              <span>View Candidate Inspection Log (<span id="totalEvaluatedCount">0</span>)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Cards Grid -->
+        <div id="imageGrid" class="image-grid">
+          <!-- Populated dynamically via app.js -->
+        </div>
+      </section>
+
+      <!-- Candidate Inspection & Audit Log (Collapsible) -->
+      <section id="inspectionLogSection" class="inspection-section hidden">
+        <div class="inspection-card">
+          <div class="inspection-header">
+            <div>
+              <h3 class="inspection-title">Candidate Inspection & Validation Log</h3>
+              <p class="inspection-desc">Complete audit trail of all candidate images evaluated and validation stage breakdown</p>
+            </div>
+            <button type="button" id="closeLogBtn" class="close-log-btn" aria-label="Close log">&times;</button>
+          </div>
+          <div class="table-container">
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Status</th>
+                  <th>Image Dimensions</th>
+                  <th>Rejection Reason / Outcome</th>
+                  <th>Direct Image URL</th>
+                </tr>
+              </thead>
+              <tbody id="auditTableBody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-content">
+        <p>Product Image Finder &amp; Validation Engine &bull; Compliant with &ge; 1000&times;1000 px, dHash deduplication, and privacy checks.</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightboxModal" class="lightbox-modal hidden" role="dialog" aria-modal="true" aria-label="High-resolution image preview">
+    <div class="lightbox-overlay" id="lightboxOverlay"></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close preview">&times;</button>
+      <div class="lightbox-image-container">
+        <img id="lightboxImg" src="" alt="Full view preview" />
+      </div>
+      <div class="lightbox-details">
+        <div class="lightbox-meta">
+          <span class="lightbox-res" id="lightboxRes">0 x 0 px</span>
+          <span class="lightbox-format" id="lightboxFormat">JPEG</span>
+          <span class="lightbox-size" id="lightboxSize">0 KB</span>
+        </div>
+        <div class="lightbox-link-box">
+          <a id="lightboxSourceLink" href="#" target="_blank" rel="noopener noreferrer" class="lightbox-link">
+            Open Direct Image URL &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
